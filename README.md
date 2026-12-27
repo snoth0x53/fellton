@@ -80,8 +80,9 @@ Bedienung und Tipps stehen in der [Anleitung](ANLEITUNG.md).
  
 [`mic-test.html`](https://snoth0x53.github.io/fellton/mic-test.html) ist ein
 eigenständiges Diagnose-Werkzeug zum Prüfen eines Mikrofon-Setups: Live-Wellenform,
-Spektrum, Pegel-Meter, Anschlag-Log, ein Sound Score (0–100) und CSV-Export. Es nutzt
-dieselbe Spektralanalyse wie der Rechner.
+Spektrum, Pegel-Meter, Anschlag-Log, ein Sound Score (0–100) und CSV-Export. Die
+Peak-Suche entspricht der des Rechners, die Wahl der Lug-Frequenz ist einfacher, die
+Werte können deshalb leicht abweichen.
  
 Mikrofonzugriff funktioniert nur in einem echten Browser-Tab über HTTPS oder `localhost`.
  

@@ -83,7 +83,7 @@
       <button id="langEn" style="border:none; border-radius:0; padding:8px 14px;">EN</button>
     </div>
   </div>
-  <p class="sub" data-i18n="sub">Prüft ein Mikrofon-Setup, bevor es in Fellton zum Einsatz kommt. Die Auswertung nutzt dieselbe Spektralanalyse wie der Rechner, sodass sich die Werte direkt vergleichen lassen — zusätzlich mit Verlauf über die letzten Anschläge.</p>
+  <p class="sub" data-i18n="sub">Prüft ein Mikrofon-Setup, bevor es in Fellton zum Einsatz kommt. Die Auswertung nutzt eine ähnliche Spektralanalyse wie der Rechner, sodass sich die Werte grob vergleichen lassen — zusätzlich mit Verlauf über die letzten Anschläge.</p>
 </header>
 
 <main>
@@ -106,11 +106,11 @@
     <div class="metaGrid">
       <div>
         <label for="metaDrum" data-i18n="metaDrumLabel">Trommel / Modell</label>
-        <input type="text" id="metaDrum" placeholder="z.B. Rogers Dynasonic 14x5" />
+        <input type="text" id="metaDrum" data-i18n-ph="phDrum" placeholder="z.B. Rogers Dynasonic 14x5" />
       </div>
       <div>
         <label for="metaHead" data-i18n="metaHeadLabel">Fell-Typ (optional)</label>
-        <input type="text" id="metaHead" placeholder="z.B. Remo Ambassador Coated" />
+        <input type="text" id="metaHead" data-i18n-ph="phHead" placeholder="z.B. Remo Ambassador Coated" />
       </div>
       <div>
         <label data-i18n="metaRatingLabel">Subjektive Bewertung (1–5)</label>
@@ -121,7 +121,7 @@
       </div>
       <div>
         <label for="metaNotes" data-i18n="metaNotesLabel">Notizen (optional)</label>
-        <textarea id="metaNotes" rows="2" placeholder="z.B. Stimmung nach Konzert, Snare-Seite locker"></textarea>
+        <textarea id="metaNotes" rows="2" data-i18n-ph="phNotes" placeholder="z.B. Stimmung nach Konzert, Snare-Seite locker"></textarea>
       </div>
     </div>
   </div>
@@ -235,7 +235,7 @@
   const TT = {
     de: {
       eyebrow: 'Diagnose-Werkzeug', title: 'Mikrofon-Test',
-      sub: 'Prüft ein Mikrofon-Setup, bevor es in Fellton zum Einsatz kommt. Die Auswertung nutzt dieselbe Spektralanalyse wie der Rechner, sodass sich die Werte direkt vergleichen lassen — zusätzlich mit Verlauf über die letzten Anschläge.',
+      sub: 'Prüft ein Mikrofon-Setup, bevor es in Fellton zum Einsatz kommt. Die Auswertung nutzt eine ähnliche Spektralanalyse wie der Rechner, sodass sich die Werte grob vergleichen lassen — zusätzlich mit Verlauf über die letzten Anschläge.',
       deviceLabel: 'Eingabegerät', placeholderOption: 'Erst auf "Starten" klicken…',
       startBtn: 'Starten', stopBtn: 'Stoppen', freezeBtn: 'Einfrieren', unfreezeBtn: 'Weiter',
       clearBtn: 'Log leeren', exportBtn: 'CSV exportieren',
@@ -258,10 +258,12 @@
       sfAttack: 'Attack-Schärfe', sfLow: 'Tiefton-Energie (20–150 Hz)',
       sfHarm: 'Harmonizität', sfChaos: 'Ring-Chaos', sfDyn: 'Dynamikumfang',
       scoreHint: '0–100 aus fünf FFT-Faktoren, pegelunabhängig normalisiert. Hoher Wert = definierter Attack, klare Partialtöne, wenig Rauschen.',
+      phDrum: 'z.B. Rogers Dynasonic 14x5', phHead: 'z.B. Remo Ambassador Coated',
+      phNotes: 'z.B. Stimmung nach Konzert, Snare-Seite locker',
     },
     en: {
       eyebrow: 'Diagnostic Tool', title: 'Microphone Test',
-      sub: 'Checks a microphone setup before using it in Fellton. The analysis uses the same spectral method as the calculator, so the values compare directly — plus a history of recent strikes.',
+      sub: 'Checks a microphone setup before using it in Fellton. The analysis uses a similar spectral method to the calculator, so the values can be compared roughly — plus a history of recent strikes.',
       deviceLabel: 'Input device', placeholderOption: 'Click "Start" first…',
       startBtn: 'Start', stopBtn: 'Stop', freezeBtn: 'Freeze', unfreezeBtn: 'Resume',
       clearBtn: 'Clear log', exportBtn: 'Export CSV',
@@ -284,6 +286,8 @@
       sfAttack: 'Attack sharpness', sfLow: 'Low-freq energy (20–150 Hz)',
       sfHarm: 'Harmonicity', sfChaos: 'Ring chaos', sfDyn: 'Dynamic range',
       scoreHint: '0–100 from five FFT factors, level-normalized. High = defined attack, clear partials, low noise.',
+      phDrum: 'e.g. Rogers Dynasonic 14x5', phHead: 'e.g. Remo Ambassador Coated',
+      phNotes: 'e.g. Tuning after gig, snare side loose',
     },
   };
   let lang = 'de';
@@ -293,6 +297,10 @@
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const v = dict[el.getAttribute('data-i18n-ph')];
+      if (v !== undefined) el.placeholder = v;
     });
     langDeBtn.style.background = lang === 'de' ? 'var(--gold)' : 'none';
     langDeBtn.style.color     = lang === 'de' ? 'var(--bg)'   : 'var(--gold)';
@@ -606,7 +614,8 @@
     const drum   = metaDrum.value.trim();
     const head   = metaHead.value.trim();
     const notes  = metaNotes.value.trim();
-    const rating = starValue || '';   // ← fix: leer statt "—"
+    const rating = starValue || '';
+    const q = s => '"' + s.replace(/"/g, '""') + '"';
     const header = 'Nr,Zeit,Gruppen_Hz,Gruppen_dB,YIN_Hz,Pegel_pct,SoundScore,Trommel,Fell,Bewertung,Notizen';
     const rows = hits.map((h, i) =>
       [i+1, h.time, '"' + h.groups + '"',
@@ -614,9 +623,9 @@
        h.yin > 0 ? h.yin.toFixed(1) : '',
        h.rms.toFixed(3),
        h.score != null ? h.score : '',
-       '"' + drum + '"', '"' + head + '"',
+       q(drum), q(head),
        rating,
-       '"' + notes.replace(/"/g, '""') + '"'
+       q(notes)
       ].join(',')
     );
     const csv  = [header, ...rows].join('\n');
@@ -715,9 +724,8 @@
     const { freq: yinFreq } = detectPitch(timeBuf, audioCtx.sampleRate);
 
     if (groups.length) {
-      // Membranmoden-Verhältnisse: (0,1)=1 → (1,1)≈1.59 → (2,1)≈2.14 → (0,2)≈2.30 → (3,1)≈2.65
-      // Tiefste moden-bestätigte Gruppe wählen.
-      // Fallback: stärkste Gruppe (nicht tiefste) — verhindert 100Hz-Phantom bei hohen Stimmungen.
+      // Die Membranmode (1,1) ≈ 1.59 × Grundmode dient zur Bestätigung.
+      // Gewählt wird die lauteste bestätigte Gruppe; Fallback: lauteste Gruppe.
       const TOLERANCE_CENTS_LIVE = 50;
       const MODE_RATIOS_CENTS_LIVE = [1.59].map(r => 1200 * Math.log2(r));
       const sortedLive = [...groups].sort((a, b) => a.freq - b.freq);
