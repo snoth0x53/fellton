@@ -7,6 +7,8 @@ Build-Step, kein Backend – läuft komplett im Browser, auch offline.
  
 📱 **iOS-App:** [Fellton im App Store](https://apps.apple.com/de/app/id6813836659)
  
+> **Status:** Fellton für den Browser war ein Projekt, um mich mit dem Thema Fell-Stimmung auseinanderzusetzen. Die Erfahrungen daraus sind in die iOS-App eingeflossen und dort verbessert worden. Der Browser-Rechner wird vorerst nicht weiterentwickelt.
+ 
 > **Lizenz:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.de) — Nutzung und Weitergabe erlaubt, auch mit Änderungen, Namensnennung erforderlich. Kommerzielle Nutzung nicht gestattet.
  
 📖 **[Benutzeranleitung](ANLEITUNG.md)**
